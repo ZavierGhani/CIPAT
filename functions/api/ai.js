@@ -43,7 +43,8 @@ Student question: """${clip(p.question, 200)}"""`
     const moments = (Array.isArray(p.moments) ? p.moments : []).slice(0, 6).map((m) => ({
       activity: clip(m?.label, 90),
       rating: Number(m?.stars),
-      reflection: clip(m?.quote, 280)
+      reflection: clip(m?.quote, 280),
+      role: m?.role === 'highlight' || m?.role === 'comparison' ? m.role : undefined
     }));
     const evidence = {
       major: clip(p.major, 80),
@@ -57,9 +58,13 @@ Student question: """${clip(p.question, 200)}"""`
     return {
       json: true,
       fields: REPORT_FIELDS,
-      prompt: `Write a short personal reflection for someone who just tried a college major in CIPAT. Speak to the player as “you” in plain English. Use only the evidence below. Name the activities when the evidence allows. Treat ratings as experiences and preferences, not ability scores. If the player has not expressed a concern, identify an open question without inventing a negative experience. Do not repeat personal identifiers from the reflections. ${SAFETY}
+      prompt: `Create three brief cards for a CIPAT fit report in plain English. Address the player as “you”. Base all observations on the evidence. Treat ratings as self-reported preferences. Never infer ability or claim a feeling the player did not express. Do not repeat personal identifiers. ${SAFETY}
 Evidence: ${JSON.stringify(evidence)}
-Return exactly one JSON object with these three string fields: "fit" (one or two sentences on what the player enjoyed and how it relates to the major), "uncertainty" (one sentence about what to explore further), "nextStep" (one specific, low-cost activity to try next). Limit each field to 45 words. No headings, markdown, statistics, diagnoses, or claims about career success.`
+Return one JSON object with these string fields:
+"fit": Refer to the activity marked highlight. Use a specific action mentioned by the player and explain what that action suggests they might enjoy in the major. If there is only a rating, describe the rating as an observation and suggest an open possibility.
+"uncertainty": Use the activity marked comparison, if present. Explain one concrete contrast or an open question. If there is no sign of difficulty, frame it as something to test rather than a weakness.
+"nextStep": Give a challenge the player can try in about five minutes, on their own or with a friend. Name the material or setup, say what to do with it, and end with something specific to notice or compare. Tie it to the activities above. Avoid vague advice such as researching the major, volunteering, or practising more.
+Limit each field to 45 words. No headings, markdown, numeric statistics, diagnoses, or claims about career success.`
     };
   },
   alternatives(p) {

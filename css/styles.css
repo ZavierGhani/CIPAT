@@ -804,3 +804,14 @@ body[data-char=girl] #intro .sheet::before{background-image:url(../assets/img/sp
   .lesson-slide .study-topics dt{padding-bottom:0;border-bottom:0}
   .lesson-slide .study-topics > dd:nth-last-child(2){border-bottom:1px solid #eadbb9}
 }
+
+/* Personal insights in the fit report */
+.report-insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.report-insight-card{padding:16px;background:#fff;border:2px solid var(--ink);border-top:5px solid var(--indigo)}
+.report-insight-card.comparison{border-top-color:var(--accent2)}
+.report-insight-card.challenge{grid-column:1/-1;background:#fff1be;border-top-color:var(--accent)}
+.report-insight-card h3{margin:0 0 8px;font-size:1.15rem;line-height:1.2}
+.report-insight-card .para{margin:10px 0 0}
+.report-insight-evidence{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0;font-size:.9rem}
+.report-insight-evidence span{padding:1px 6px;background:var(--lav);border:1px solid var(--ink);white-space:nowrap}
+@media(max-width:620px){.report-insight-grid{grid-template-columns:1fr}}
