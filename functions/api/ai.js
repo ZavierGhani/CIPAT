@@ -2,6 +2,7 @@
 // Holds the Gemini key (secret GEMINI_API_KEY). The browser never sees it.
 const MODEL_DEFAULT = 'gemini-3.5-flash';
 const MODEL_BACKUP = 'gemini-3.8-flash';
+const REPORT_MODEL = 'gemini-3.5-flash-lite';
 const RETRY_REASONS = new Set([
   'upstream_quota', 'upstream_http_404', 'upstream_http_500',
   'upstream_http_502', 'upstream_http_503', 'upstream_http_504', 'upstream_timeout'
@@ -74,15 +75,15 @@ Choose the 1 to 3 candidates that fit better. Reply ONLY with a JSON array: {"id
   }
 };
 
-async function gemini(env, model, prompt, wantJson) {
+async function gemini(env, model, prompt, wantJson, timeout) {
   const generationConfig = wantJson ? { responseMimeType: 'application/json', temperature: 0.4 } : { temperature: 0.6 };
-  if (model === MODEL_DEFAULT) generationConfig.thinkingConfig = { thinkingLevel: 'MINIMAL' };
+  if (model === MODEL_DEFAULT || model === REPORT_MODEL) generationConfig.thinkingConfig = { thinkingLevel: 'MINIMAL' };
   if (model === MODEL_BACKUP) generationConfig.thinkingConfig = { thinkingLevel: 'LOW' };
   let res;
   try {
     res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
       method: 'POST',
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(timeout),
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
@@ -111,13 +112,15 @@ export async function onRequestPost({ request, env }) {
   if (!make) return json({ error: 'unknown task' }, 400);
   try {
     const spec = make(body.payload || {});
-    const primary = env.GEMINI_MODEL || MODEL_DEFAULT;
-    const backup = env.GEMINI_FALLBACK_MODEL || MODEL_BACKUP;
+    const isReport = body.task === 'report';
+    const primary = isReport ? (env.GEMINI_REPORT_MODEL || REPORT_MODEL) : (env.GEMINI_MODEL || MODEL_DEFAULT);
+    const backup = env.GEMINI_FALLBACK_MODEL || (isReport ? MODEL_DEFAULT : MODEL_BACKUP);
+    const timeout = isReport ? 12000 : 8000;
     let model = primary;
-    let response = await gemini(env, model, spec.prompt, spec.json);
+    let response = await gemini(env, model, spec.prompt, spec.json, timeout);
     if (backup !== primary && RETRY_REASONS.has(response.reason)) {
       model = backup;
-      response = await gemini(env, model, spec.prompt, spec.json);
+      response = await gemini(env, model, spec.prompt, spec.json, timeout);
     }
     const { text, reason } = response;
     if (!text) return fallback(reason || 'empty_response');
