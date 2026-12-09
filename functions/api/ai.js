@@ -49,6 +49,7 @@ async function gemini(env, prompt, wantJson) {
   const model = env.GEMINI_MODEL || MODEL_DEFAULT;
   const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
     method: 'POST',
+    signal: AbortSignal.timeout(8000),
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
@@ -67,7 +68,7 @@ export async function onRequestPost({ request, env }) {
   if (origin && origin !== new URL(request.url).origin) return json({ error: 'forbidden' }, 403);
   let body;
   try { body = await request.json(); } catch (e) { return json({ error: 'bad request' }, 400); }
-  const make = TASKS[body && body.task];
+  const make = Object.hasOwn(TASKS, body?.task) ? TASKS[body.task] : null;
   if (!make) return json({ error: 'unknown task' }, 400);
   try {
     const spec = make(body.payload || {});

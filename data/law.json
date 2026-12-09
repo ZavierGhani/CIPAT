@@ -1,11 +1,11 @@
 {
   "name": "Law",
   "hotspots": [
-    { "id": 1, "title": "Lecture hall", "x": 10, "text": "The lecturer presents a simple case and asks the class who should win and why. The point is to practise reasoning from rules, not memorizing answers.", "fact": "Legal thinking means applying rules to facts." },
-    { "id": 2, "title": "Law library", "x": 30, "text": "You search through statutes and past court decisions to find the rule that fits a case, and mark the parts that matter.", "fact": "Careful reading is the core skill of the whole major." },
-    { "id": 3, "title": "Moot court", "x": 50, "text": "You stand up and argue a small case in front of a mock judge, who interrupts you with questions you did not expect.", "fact": "Moot court lets students practise arguing live." },
-    { "id": 4, "title": "Legal clinic", "x": 70, "text": "You listen to a client explain a problem, then help draft a document that states their situation clearly and correctly.", "fact": "Listening and clear writing matter as much as knowing the law." },
-    { "id": 5, "title": "Law firm", "x": 90, "text": "As an intern you prepare case files, check details, and watch how lawyers handle real deadlines.", "fact": "Law graduates work in firms, companies, government, and many other places." }
+    { "id": 1, "title": "Lecture hall", "x": 11.5, "text": "In the lecture hall, your lecturer gives the class a short dispute. You pick out the facts that matter, find the rule that applies, and explain your conclusion.", "fact": "Legal thinking means applying rules to facts." },
+    { "id": 2, "title": "Law library", "x": 31.2, "text": "At the law library, you compare a statute with an earlier court decision. You mark the relevant passage and explain how the earlier case relates to yours.", "fact": "Careful reading is the core skill of the whole major." },
+    { "id": 3, "title": "Moot court", "x": 50.9, "text": "In a mock courtroom, you present an argument to the judge. When they interrupt, you point to a fact in the case and explain why it matters.", "fact": "Moot court lets students practise arguing live." },
+    { "id": 4, "title": "Legal clinic", "x": 67.3, "text": "At the legal clinic, you listen as a client describes a problem. You ask a follow-up question and draft a short account for your supervisor to review.", "fact": "Listening and clear writing matter as much as knowing the law." },
+    { "id": 5, "title": "Law firm", "x": 90.7, "text": "As an intern at a law firm, you review a case file, put key events in order, and flag a missing document before the team prepares its next draft.", "fact": "Law graduates work in firms, companies, government, and many other places." }
   ],
   "courses": { "basic": [], "medium": [], "deep": [] },
   "senior": { "suggestions": [], "fallbackAnswers": [] },

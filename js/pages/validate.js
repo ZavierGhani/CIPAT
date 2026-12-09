@@ -85,15 +85,14 @@
     box.replaceChildren();
     const v = document.createElement('video');
     v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
-    v.src = '../assets/video/' + sim.major_id + '/' + s.id + '.mp4';
-    v.onerror = () => {
+    v.src = '../assets/video/' + sim.major_id + '/' + (s.video || s.id) + '.mp4';
+        v.onerror = () => {
       const tag = document.createElement('p');
       tag.className = 'nov-tag';
       tag.textContent = 'Animation not available yet';
       const p = document.createElement('p');
       p.className = 'nov-text';
-      p.textContent = SOON[sim.major_id + '-' + s.id] || 'You would explore this place and see what a student does here.';
-      box.className = 'vbox nov';
+      p.textContent = s.soon || SOON[sim.major_id + '-' + s.id] || 'You would explore this place and see what a student does here.';      box.className = 'vbox nov';
       box.replaceChildren(tag, p);
     };
     box.append(v);

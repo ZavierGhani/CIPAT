@@ -732,3 +732,75 @@ body[data-char=girl] #intro .sheet::before{background-image:url(../assets/img/sp
 @media (min-width:600px){.spr{--fw:44px;right:10%;bottom:84px}}
 @media (prefers-reduced-motion:reduce){.spr,.tri{animation:none!important}.fig{transition:none}}
 
+
+#body .para{white-space:pre-line}
+
+
+.poem{margin:14px 0;padding:14px 18px;white-space:pre-line;background:#fff;border:3px solid var(--ink);border-left:10px solid var(--indigo);font-style:italic}
+/* Pronunciation Lab */
+.pronunciation-round{margin:18px 0;padding:16px;border:2px solid var(--ink);background:#fff}
+.pronunciation-round h3{margin:0 0 10px}
+.pronunciation-round .status{font-family:'Noto Sans','Segoe UI',Arial,system-ui,sans-serif}
+.course-audio{width:100%;max-width:360px}
+
+/* English Education course material */
+.study-topics{margin:14px 0;display:grid;gap:4px}
+.study-topics dt{font-weight:700}
+.study-topics dd{margin:0 0 8px;max-width:68ch}
+.lesson-reference{margin:16px 0;padding:12px 16px;border:2px solid var(--ink);background:var(--cream)}
+.lesson-reference summary{cursor:pointer;font-weight:700}
+
+.lesson-slide{
+  width:100%;
+  margin:20px 0 8px;
+  padding:clamp(18px,4vw,42px);
+  background:var(--cream);
+  border:3px solid var(--ink);
+  border-top:9px solid var(--accent);
+  box-shadow:5px 5px 0 var(--ink);
+}
+.lesson-slide > .hint{
+  display:table;
+  margin:0 0 12px;
+  padding:4px 9px;
+  background:var(--accent);
+  color:var(--ink);
+  border:2px solid var(--ink);
+  font-family:var(--lbl);
+}
+.lesson-slide h2{
+  margin:0 0 20px;
+  scroll-margin-top:5rem;
+  overflow-wrap:anywhere;
+}
+.lesson-slide .para{max-width:68ch}
+.lesson-slide .study-topics{
+  grid-template-columns:max-content minmax(0,1fr);
+  gap:0 18px;
+  padding:4px 14px;
+  background:#fffaf0;
+  border-left:4px solid var(--accent);
+}
+.lesson-slide .study-topics > *{margin:0;padding:10px 0;border-bottom:1px solid #eadbb9}
+.lesson-slide .study-topics > :nth-last-child(-n+2){border-bottom:0}
+#body .lesson-slide-nav{
+  justify-content:space-between;
+  margin-top:24px;
+  padding-top:16px;
+  border-top:2px solid #eadbb9;
+}
+#body .lesson-slide-nav .btn{
+  flex:0 1 auto;
+  min-width:min(8rem,44%);
+  margin-top:0;
+}
+#body .lesson-slide-nav .btn:not(.alt):not(:disabled){
+  background:var(--accent);
+  color:var(--ink);
+}
+.lesson-reference .lesson-slide{box-shadow:none}
+@media(max-width:560px){
+  .lesson-slide .study-topics{grid-template-columns:1fr}
+  .lesson-slide .study-topics dt{padding-bottom:0;border-bottom:0}
+  .lesson-slide .study-topics > dd:nth-last-child(2){border-bottom:1px solid #eadbb9}
+}

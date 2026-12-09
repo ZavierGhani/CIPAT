@@ -2,65 +2,556 @@
   "basic": [
     {
       "id": "eng-b1",
-      "title": "How Languages Are Learned",
-      "overview": "Learn what helps people pick up a new language.",
+      "title": "Word Detective",
+      "overview": "It is your first week in English Education. Before your first class activity, take a look at what students in this major actually study and do.",
       "lesson": {
-        "title": "Input, practice, feedback",
+        "title": "How English words are built",
         "paragraphs": [
-          "People learn a language by hearing and reading it in ways they can mostly understand, by using it themselves, and by getting feedback.",
-          "A good teacher designs lessons that include all three: something to listen to or read, a chance to speak or write, and kind, useful correction.",
-          "You will also see that learners differ. Some like to speak first, while others need time to listen."
+          "To answer the pupil’s question, start with morphology, the study of how words are built. A morpheme is a meaningful unit inside a word. In “replay”, “play” names the action and “re-” adds the idea of doing it again. “Play” can stand alone as a word, while “re-” attaches to another form.",
+          "A base is the form an affix attaches to. A prefix goes before the base, as in “un-” + “kind”. A suffix goes after it, as in “kind” + “-ness”. The prefix changes the meaning to “not kind”. The suffix “-ness” builds a noun that names a quality."
+        ],
+        "sections": [
+          {
+            "title": "Worked example: reusable",
+            "paragraphs": [
+              "Build it in two steps: use → reuse → reusable. The final e of reuse is dropped when -able is added.",
+              "Check the meaning in context: “Bring a reusable bottle to class.” The bottle is one you can use again."
+            ],
+            "topics": [
+              {
+                "title": "re-",
+                "text": "Prefix. Adds the meaning “again”."
+              },
+              {
+                "title": "use",
+                "text": "Base. Names the action."
+              },
+              {
+                "title": "-able",
+                "text": "Suffix. Gives the sense “able to be”."
+              }
+            ]
+          },
+          {
+            "title": "Check your understanding",
+            "paragraphs": [
+              "Read this sentence: “Please reread the last line.” Which part of reread means “again”? What does the whole word mean? Work it out before you open the answer."
+            ],
+            "reveal": "“Re-” adds “again” and “read” names the action. The instruction asks you to read the last line again. Check the context before applying this pattern to a new word."
+          },
+          {
+            "title": "Turn your analysis into a teaching explanation",
+            "paragraphs": [
+              "Try this response to the pupil: “You know use. If you use a bottle again tomorrow, you reuse it. A reusable bottle is one you can use again.” Point to each word part as you explain it.",
+              "Then ask: “Which is reusable, a bottle you refill or a cup you throw away? How do you know?” Asking why shows whether the pupil can apply the idea independently."
+            ]
+          }
         ]
       },
-      "realWorld": "Teachers constantly adjust how they explain things depending on who is in front of them.",
+      "realWorld": "In a vocabulary lesson, a teacher can model how “re-” changes “use” into “reuse”, then give students “reheat” or “reread” to see whether they can apply the same idea. Asking students to explain the meaning in a sentence gives the teacher more evidence than asking them to repeat a definition.",
       "task": {
         "kind": "text",
-        "prompt": "Think of something in English that you learned and that really stuck. What helped you remember it?",
-        "note": "There is no right answer. Reflecting on how you learn is the starting point for teaching others."
-      }
+        "prompt": "A second pupil now asks about a new word: “The cards are unreadable in the dark. What does unreadable mean?” As the student teacher, write the explanation you would give. Build it from the base and affixes, connect it to the sentence, and end with a short question that checks whether the pupil understood.",
+        "note": "One way to explain it: “read” is the action, “-able” makes “readable” mean able to be read, and “un-” makes “unreadable” mean unable to be read. You might ask, “If we turn on the light and can read the cards, are they still unreadable?” That checks whether the learner can apply the meaning to a changed situation."
+      },
+      "courseMap": [
+        {
+          "title": "Sounds and spelling",
+          "text": "Compare spoken sounds with their written forms and notice where English spelling gives an incomplete clue."
+        },
+        {
+          "title": "Word structure",
+          "text": "Work out how bases, prefixes, and suffixes combine. Today this will help you answer the pupil’s question about reusable."
+        },
+        {
+          "title": "Sentence structure",
+          "text": "Explore how word order and groups of words shape what a sentence communicates."
+        },
+        {
+          "title": "Meaning in context",
+          "text": "Use the words around an expression and the situation to work out what a speaker or writer intends."
+        },
+        {
+          "title": "Language in the classroom",
+          "text": "Use what you know about language to explain a pattern, choose a useful example, and check that a pupil can apply it."
+        }
+      ],
+      "introduction": [
+        {
+          "title": "What is English Education?",
+          "paragraphs": [
+            "English Education is the study of English and how people learn to use it. You study the language closely, read and interpret texts, and learn to design lessons that help particular learners take their next step. Using English well is part of the work. You also need to explain how something works, see where a learner is getting stuck, and decide how to help.",
+            "Think of two pupils who both struggle with an English story. One recognises the words but cannot follow who is speaking. The other follows the story until an unfamiliar word changes the meaning of a sentence. A teacher could give both pupils the same worksheet. As an English Education student, you would learn to look at what each pupil understood and choose a different prompt or activity for each.",
+            "In this simulation, you will try that work in stages. Basic introduces ways to analyse language and texts. Medium takes you into tools such as sound transcription and lesson planning. Deep puts you in situations where you have to make a teaching decision and explain it using classroom evidence."
+          ]
+        },
+        {
+          "title": "Study how English works",
+          "paragraphs": [
+            "Language study gives you names and methods for patterns you already hear and use. Phonetics examines how sounds are produced and perceived. Morphology examines how words are built. Syntax examines how words form phrases and sentences. Courses in meaning and language use look at how an expression changes with the situation.",
+            "A sound assignment might ask you to listen to two recordings, identify which sound changed, and check your interpretation against an IPA transcription. A grammar assignment might ask why “I saw the student with the telescope” has two possible readings. In both cases you make a claim and point to evidence for it.",
+            "This matters in the classroom because a pupil can make the same error for different reasons. Hearing ship when the speaker says sheep calls for a different activity from knowing the two sounds but confusing the spelling. Analysing the error helps you choose what to practise."
+          ]
+        },
+        {
+          "title": "Read and interpret literature",
+          "paragraphs": [
+            "Literature classes train you to pay attention to how a text creates meaning. You might read a poem and examine its imagery, compare the narrator’s account with what a character does, or ask how a repeated phrase changes by the end of a story.",
+            "For a short assignment, you could choose one interpretation and defend it with a quotation. A classmate may read the same line differently. Your job is to explain how your evidence supports your reading and decide whether their interpretation makes sense alongside yours.",
+            "This carries over into teaching. If you want pupils to explain why a character changes their mind, you can guide them to compare what the character says early in the story with what they do later. In the next Basic class, Poetry Analyst, you will try using evidence from a text yourself."
+          ]
+        },
+        {
+          "title": "Learn to plan and assess a lesson",
+          "paragraphs": [
+            "A teaching methods class asks you to turn a broad intention into something students can actually do. “Learn about food” is hard to check. “Order a meal using three target expressions” gives you a clearer goal and suggests a task you can observe.",
+            "You might design a short customer-and-server role play, give learners a model exchange, and listen for the target expressions. If several learners can repeat the model but freeze when the menu changes, that gives you a reason to adjust the next activity.",
+            "Assignments can include a short lesson plan, a handout you designed, or a record of how you checked learning. You explain why your activity fits the group and what you would change for pupils who need more support or a greater challenge."
+          ]
+        },
+        {
+          "title": "Practise teaching and investigate a classroom problem",
+          "paragraphs": [
+            "In a teaching rehearsal, you might give instructions to classmates acting as pupils, run a short activity, and get feedback on where they hesitated. You may discover that an instruction you thought was clear had too many steps. Your next attempt could use a demonstration before pupils work in pairs.",
+            "Classroom research starts with a question you can investigate. If the same learners rarely speak in whole-class discussion, you could ask whether pair rehearsal helps them prepare a response. You would decide what to observe, collect examples, and explain what the evidence can support.",
+            "Skills such as explaining, designing activities, and analysing how people learn can carry into classroom teaching, tutoring, language training, and materials development. The work you do in college gives you examples of those skills, such as a lesson plan with revisions or a short investigation based on student work."
+          ]
+        },
+        {
+          "title": "A week as an English Education student",
+          "paragraphs": [
+            "Imagine starting the week by annotating a poem and bringing one question to class. The next day you compare English sounds in a lab. Later, you and a partner make an activity that helps pupils practise the sounds in words, then try it in front of your classmates.",
+            "Across the week, your work changes from reading and analysing to designing, speaking, observing, and revising. Sometimes you work alone on a close reading or a reflection. Sometimes you compare interpretations in a group or practise an explanation out loud.",
+            "Today you will try one small version of that cycle. A pupil asks, “I know what use means. What does reusable mean?” You will analyse the word, turn your analysis into a clear explanation, and give the pupil a new example to see whether the idea transfers. First, look at where this lesson sits in Introduction to Language Study."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eng-b2",
+      "title": "Poetry Analyst",
+      "overview": "You are in a first-year literature seminar. Two classmates have read the same poem but disagree about what the speaker’s choice means.",
+      "lesson": {
+        "title": "From observation to interpretation",
+        "paragraphs": [
+          "An observation describes something you can point to in the text. “The speaker repeats the word still” is an observation. “The speaker feels stuck” is an interpretation. To connect them, explain what stays the same and how the repetition makes you notice it.",
+          "The speaker is the voice inside a poem. Describe what that voice says or does before making a claim about its feelings or intention."
+        ],
+        "sections": [
+          {
+            "title": "Worked example: a station",
+            "paragraphs": [
+              "Read these sample lines: “I folded the ticket twice. / The train was already gone.” Literally, someone folds a ticket after missing a train. An interpretation might be that the repeated folding shows a person doing something small when they can no longer change what happened.",
+              "The detail “twice” supports the reading, but it cannot establish what the speaker feels on its own. The missed train gives the gesture a context."
+            ]
+          },
+          {
+            "title": "Test an interpretation",
+            "paragraphs": [
+              "Suppose another line says, “I laughed and walked home.” Which word would make you reconsider the idea that the speaker is upset?"
+            ],
+            "reveal": "“Laughed” complicates that reading. It could suggest amusement or relief, although the speaker could also be covering discomfort. Look for additional clues before deciding."
+          }
+        ]
+      },
+      "realWorld": "A teacher can ask pupils to underline one detail before discussing what a poem means. Asking “Which words made you think that?” gives each interpretation a starting point the class can examine together.",
+      "task": {
+        "kind": "text",
+        "poemFile": "poems/road-not-taken.txt",
+        "prompt": "Read The Road Not Taken below. Write a short interpretation of what the two roads could represent. Quote one phrase, explain how it supports your reading, and identify one detail that complicates it.",
+        "note": "One possible reading is that the roads represent choices we cannot fully compare before deciding. “Long I stood” supports the idea of hesitation. “Had worn them really about the same” complicates a reading that one path was clearly more unusual. Other readings can work if you connect them to the text."
+      },
+      "introduction": [
+        {
+          "title": "Your first literature seminar",
+          "paragraphs": [
+            "An interpretation makes a claim about a text and shows how particular words support it. Today you will practise close reading: look closely at the speaker, the images, and the details that might complicate your first conclusion."
+          ]
+        }
+      ],
+      "courseMap": [
+        {
+          "title": "Close reading",
+          "text": "Trace repeated words, images, and contrasts."
+        },
+        {
+          "title": "Voice and point of view",
+          "text": "Ask who speaks and what that voice can know."
+        },
+        {
+          "title": "Figurative language",
+          "text": "Test whether an image can suggest a second meaning."
+        },
+        {
+          "title": "Writing about texts",
+          "text": "Build a short claim, support it with a quote, and explain the link."
+        }
+      ]
     }
   ],
   "medium": [
+        {
+          "id": "eng-m3",
+          "title": "Pronunciation Lab",
+          "overview": "Your phonetics tutor gives you a recording of a learner. Your job is to hear which sound changed before deciding how to help.",
+          "lesson": {
+            "title": "Minimal pairs and IPA",
+            "paragraphs": [
+              "A minimal pair consists of two words that differ in one sound in the same position. Ship /ʃɪp/ and sheep /ʃiːp/ start with /ʃ/ and end with /p/. Their vowels differ. Listen for the quality of the vowel as well as its duration, since either can vary across speakers and contexts.",
+              "Slashes surround the sound transcription. In English, the same letter can represent different sounds. The IPA helps you identify the contrast directly."
+            ],
+            "sections": [
+              {
+                "title": "Worked example: think and sink",
+                "paragraphs": [
+                  "Compare think /θɪŋk/ and sink /sɪŋk/. The remaining sounds match. The first sound changes. For /θ/, air passes near the teeth and tongue. For /s/, air passes along a narrow channel behind the teeth.",
+                  "A learner who hears one as the other can start by listening to the first sound in the two words, then try each word in a brief sentence."
+                ]
+              },
+              {
+                "title": "Before you listen",
+                "paragraphs": [
+                  "Compare /triː/ and /θriː/. Where does the contrast occur? Which symbol represents the first sound of tree?"
+                ],
+                "reveal": "The first sound contrasts. Tree starts with /t/, while three starts with /θ/. The /riː/ part stays the same."
+              }
+            ]
+          },
+          "realWorld": "A teacher can start with a quick listening check before suggesting a pronunciation exercise. If a pupil hears the difference but has trouble producing it, the next activity can focus on saying the sounds and comparing them with a model.",
+          "task": {
+            "kind": "pronounce",
+            "prompt": "Train your ear in four rounds, say a word yourself, and finish with a teacher’s challenge.",
+            "rounds": [
+              {
+                "ask": "Which word do you hear?",
+                "audio": "audio/english-ed/ship.mp3",
+                "options": [
+                  "ship",
+                  "sheep"
+                ],
+                "answer": "ship",
+                "ipa": "Ship uses /ɪ/ and sheep uses /iː/. Compare the vowel quality as well as how long it lasts."
+              },
+              {
+                "ask": "Which word do you hear?",
+                "audio": "audio/english-ed/bed.mp3",
+                "options": [
+                  "bad",
+                  "bed"
+                ],
+                "answer": "bed",
+                "ipa": "bad /bæd/ and bed /bed/ differ by one vowel."
+              },
+              {
+                "kind": "ipa",
+                "ask": "Which transcription matches the word?",
+                "audio": "audio/english-ed/think.mp3",
+                "options": [
+                  "/θɪŋk/",
+                  "/sɪŋk/"
+                ],
+                "answer": "/θɪŋk/",
+                "word": "think",
+                "ipa": "think starts with the “th” sound /θ/. sink starts with /s/."
+              },
+              {
+                "kind": "ipa",
+                "ask": "Which transcription matches the word?",
+                "audio": "audio/english-ed/tree.mp3",
+                "options": [
+                  "/θriː/",
+                  "/triː/"
+                ],
+                "answer": "/triː/",
+                "word": "tree",
+                "ipa": "tree starts with /t/. three starts with /θ/."
+              }
+            ],
+            "speak": {
+              "word": "sheep",
+              "audio": "audio/english-ed/sheep.mp3"
+            },
+            "diagnose": {
+              "intro": "You are a student teacher. A student tries to say “sheep”, and this is what you hear.",
+              "audio": "audio/english-ed/ship.mp3",
+              "question": "What do you think happened?",
+              "options": [
+                "The student said a different consonant at the start",
+                "The student used the vowel in ship instead of the vowel in sheep",
+                "The student said the word too quietly"
+              ],
+              "explain": "The pupil used /ɪ/ instead of /iː/. That made sheep /ʃiːp/ sound like ship /ʃɪp/. Model both words, ask the pupil to identify each one, then give them a chance to try saying sheep again.",
+              "actionPrompt": "As the teacher, what is one thing you would say or do next? (optional)"
+            },
+            "note": "There is no score. Hearing a difference, writing it in IPA, and explaining it to a learner are three different skills, and teachers need all of them. For example, a teacher might say both words slowly, ask the student to feel the longer sound, and let them try again."
+          },
+          "introduction": [
+            {
+              "title": "Inside the pronunciation lab",
+              "paragraphs": [
+                "You will use the International Phonetic Alphabet (IPA) to refer to sounds precisely. The listening exercise later asks you to connect what you hear with symbols and then explain one contrast to a pupil."
+              ]
+            }
+          ],
+          "courseMap": [
+            {
+              "title": "Articulation",
+              "text": "Compare where and how speech sounds are made."
+            },
+            {
+              "title": "IPA transcription",
+              "text": "Write sounds with symbols that can be read independently of English spelling."
+            },
+            {
+              "title": "Sound contrasts",
+              "text": "Find pairs where changing one sound changes the word."
+            },
+            {
+              "title": "Stress and intonation",
+              "text": "Investigate emphasis and pitch across words and sentences."
+            }
+          ]
+        },
     {
       "id": "eng-m1",
-      "title": "Lesson Planning",
-      "overview": "Learn how to design a short lesson with a clear goal.",
+      "title": "Syntax Challenge",
+      "overview": "In a grammar workshop, you are helping a classmate see why a long phrase can work as one part of a sentence.",
       "lesson": {
-        "title": "Goal, activity, check",
+        "title": "Find a phrase using substitution",
         "paragraphs": [
-          "A good lesson starts with a goal that says what students will be able to do at the end. Then you choose activities that lead to that goal, and a quick way to check whether it worked.",
-          "For a ten-minute lesson on ordering food, the goal could be that students can order a meal using three sentence patterns. The activity might be a role play, and the check is listening to pairs practise.",
-          "Planning is a skill you repeat many times until it becomes quick."
+          "Start with “The students are reading an interesting book.” Replace “an interesting book” with “it”. The result, “The students are reading it”, keeps the sentence pattern. The replacement helps show that those words form a unit serving as the object.",
+          "You can also replace “The students” with “they”. Use what a group does in the sentence as evidence for its role. In “After lunch, the students are reading it”, the first group tells you when. Its position alone does not make it the subject."
+        ],
+        "sections": [
+          {
+            "title": "Worked example: noun phrase or extra detail?",
+            "paragraphs": [
+              "Read “The new teacher opened the heavy door after lunch.” “The heavy door” can become “it”, while “after lunch” can become “then”. The first group names what was opened. The second adds the time."
+            ]
+          },
+          {
+            "title": "Try it yourself",
+            "paragraphs": [
+              "In “The class borrowed three books yesterday”, replace the object with a pronoun."
+            ],
+            "reveal": "“The class borrowed them yesterday.” The object is “three books”. “Yesterday” tells you when the borrowing happened."
+          }
         ]
       },
-      "realWorld": "New teachers often write a short plan for every class they teach and adjust it afterwards.",
+      "realWorld": "When a learner leaves out part of a sentence, a teacher can highlight each group and ask the learner to swap it for a simpler example. This makes its role easier to see.",
       "task": {
-        "kind": "choice",
-        "prompt": "Which lesson goal is the clearest?",
-        "options": ["Students will learn about food", "Students can order a meal using three sentence patterns", "Make the class fun"],
-        "note": "Many people choose the second because you can see whether it was achieved. Clear goals make planning much easier."
-      }
+        "kind": "text",
+        "prompt": "A pupil says the object in “The children packed their lunches before school” is “school”, because it is last. Write the object, show a substitution that supports your answer, and explain what “before school” contributes.",
+        "note": "“Their lunches” is the object. “The children packed them before school” keeps the pattern. “Before school” gives the time, so it can be replaced with “then”."
+      },
+      "introduction": [
+        {
+          "title": "Why analyse sentences?",
+          "paragraphs": [
+            "Syntax gives you a way to explain unfamiliar sentence patterns. Today you will group words into phrases and use a replacement test to check where a phrase begins and ends."
+          ]
+        }
+      ],
+      "courseMap": [
+        {
+          "title": "Phrases",
+          "text": "Identify groups built around a noun, verb, or preposition."
+        },
+        {
+          "title": "Clause roles",
+          "text": "Distinguish the subject, verb, objects, and additional details."
+        },
+        {
+          "title": "Structure and meaning",
+          "text": "See how attaching a phrase in a different place changes its interpretation."
+        },
+        {
+          "title": "Classroom grammar",
+          "text": "Use examples and comparison to explain a pattern to a learner."
+        }
+      ]
+    },
+    {
+      "id": "eng-m2",
+      "title": "Lesson Planning",
+      "overview": "Your teaching methods tutor gives you ten minutes with beginners who need to order food politely in English.",
+      "lesson": {
+        "title": "Align goal, activity, and check",
+        "paragraphs": [
+          "Start with the outcome: pupils can order an item and respond to a follow-up question using “I’d like …” and “Yes, please” or “No, thank you”. The outcome says what you expect to hear.",
+          "Give learners a picture menu and one model exchange. Let pairs practise as customer and server. Then replace the menu so their final response requires choosing a new item and using the same pattern independently."
+        ],
+        "sections": [
+          {
+            "title": "Worked example: ten minutes",
+            "paragraphs": [
+              "Spend two minutes modelling the exchange, four on pair practice, two swapping to a new menu, and two checking a few responses. Listen for whether the pupil uses the request and answers the server’s question.",
+              "If learners can repeat the model but stall with a new menu, give them a sentence starter for another round and check again."
+            ]
+          },
+          {
+            "title": "Spot a mismatch",
+            "paragraphs": [
+              "A teacher wants pupils to order aloud but ends the lesson with a worksheet asking them to match food pictures to words. What can the worksheet tell the teacher?"
+            ],
+            "reveal": "It can show whether pupils recognise food vocabulary. To check the stated goal, listen to pupils order an item and respond during a short exchange."
+          }
+        ]
+      },
+      "realWorld": "During a teaching placement, a supervisor may ask you why each activity belongs in the lesson. Showing a clear link between the goal and the final check helps you explain that choice.",
+      "task": {
+        "kind": "text",
+        "prompt": "Plan a six-minute mini-lesson for beginners asking for classroom supplies. Write one observable goal, one paired activity, and one quick check using a different item from the example.",
+        "note": "Example: pupils can ask a partner for an item using “Can I borrow your …?” Model the phrase with a pencil, then have pairs use picture cards. At the end, show an eraser card and listen for a new request without repeating the model."
+      },
+      "introduction": [
+        {
+          "title": "Plan for something you can observe",
+          "paragraphs": [
+            "A lesson goal describes what pupils will be able to do. Your task is to connect a goal, an activity, and a check that tells you whether pupils can actually use the language."
+          ]
+        }
+      ],
+      "courseMap": [
+        {
+          "title": "Learning objectives",
+          "text": "Define an observable outcome for a particular group."
+        },
+        {
+          "title": "Activity design",
+          "text": "Choose an activity that gives pupils practice with the target language."
+        },
+        {
+          "title": "Scaffolding",
+          "text": "Use models, visuals, or sentence starters and remove support gradually."
+        },
+        {
+          "title": "Assessment for learning",
+          "text": "Collect quick evidence and use it to decide what to teach next."
+        }
+      ]
     }
   ],
   "deep": [
     {
       "id": "eng-d1",
-      "title": "Teaching Practice",
-      "overview": "Try the real work of standing in front of a class.",
+      "title": "You Are the Teacher!",
+      "overview": "You are doing a teaching placement. You have eight minutes to teach an animal-action routine to young learners. Some pupils watch instead of joining in.",
       "lesson": {
-        "title": "Teaching in a real classroom",
+        "title": "Teach a command with movement",
         "paragraphs": [
-          "In teaching practice you assist an experienced teacher. You help groups, give feedback, and slowly take over small parts of the lesson.",
-          "Classroom moments are rarely perfect: a student stays silent, an activity ends early, or the room gets noisy. Teachers learn to stay calm and adjust.",
-          "After each lesson, you talk with your supervising teacher about what worked and what to try next."
+          "In Total Physical Response (TPR), learners show comprehension of a spoken command by moving. Begin with “Jump like a rabbit” and demonstrate. Then demonstrate “Fly like a bird”. After modelling both, choose one command in a new order and keep your own body still.",
+          "If pupils respond only when you move, they may be following your gesture. Try the same command with a picture cue, then try it again without the picture. This gives you a better idea of what they understand independently."
+        ],
+        "sections": [
+          {
+            "title": "Worked example: a pupil stays still",
+            "paragraphs": [
+              "A pupil watches while classmates jump. Give everyone a low-pressure option such as making a small movement with their hands. Model the command once more and try it with a partner.",
+              "On the next command, look for whether the pupil picks an appropriate movement without copying you. Describe the response you saw before deciding what to try next."
+            ]
+          },
+          {
+            "title": "What would you check?",
+            "paragraphs": [
+              "The whole class moves correctly while you demonstrate. What could you change to see whether they understand your spoken instruction?"
+            ],
+            "reveal": "Say one of the familiar commands in a different order while standing still. Watch whether pupils choose the corresponding action before anyone models it."
+          }
         ]
       },
-      "realWorld": "Many schools welcome student teachers for several weeks, which shows what daily school life really feels like.",
+      "realWorld": "After a placement lesson, your supervisor can ask for one observation and one change to try next time. “Three pupils followed only after the model” gives you more to work with than “the class went well”.",
       "task": {
         "kind": "text",
-        "prompt": "You ask a question and one student stays silent. Write what you would do next.",
-        "note": "There is no right answer. Responding kindly in the moment is a core teaching skill."
-      }
+        "prompt": "Write your next three moves. Give two short animal commands, describe one way a hesitant pupil could join, and explain what you would observe to tell whether the pupil understood a command.",
+        "note": "Example: model “Jump like a rabbit” and “Fly like a bird”, then let pupils choose a small hand movement with a partner. Later, say one command without modelling and look for the matching movement. The movement is evidence that the pupil heard and understood the instruction."
+      },
+      "introduction": [
+        {
+          "title": "Teach, notice, adjust",
+          "paragraphs": [
+            "During a short observed lesson, your supervisor wants to know how you noticed who understood and how you adapted when the class responded differently than expected."
+          ]
+        }
+      ],
+      "courseMap": [
+        {
+          "title": "Classroom instructions",
+          "text": "Give one short direction, model it, and check that pupils can act on it."
+        },
+        {
+          "title": "Participation",
+          "text": "Offer a way to join with gestures or a partner before speaking alone."
+        },
+        {
+          "title": "In-lesson assessment",
+          "text": "Observe a response that shows comprehension."
+        },
+        {
+          "title": "Post-lesson reflection",
+          "text": "Explain your adjustment with an example of what a pupil did."
+        }
+      ]
+    },
+    {
+      "id": "eng-d2",
+      "title": "Become a Researcher",
+      "overview": "You are preparing a small classroom inquiry during your teaching placement. Your mentor has noticed that only a few pupils ask questions in English.",
+      "lesson": {
+        "title": "Make a question you can investigate",
+        "paragraphs": [
+          "“Why are pupils shy?” assumes a cause and leaves you with a broad question. “How does the number of pupils who ask a question change after two minutes of pair rehearsal?” defines a classroom activity and an outcome you can observe.",
+          "Plan to note how many different pupils ask a question in comparable lessons. Write down differences that could affect the result, such as a new topic or a shorter discussion period. Keep names out of your notes and follow your school’s guidance before collecting pupil information."
+        ],
+        "sections": [
+          {
+            "title": "Worked example: compare two lessons",
+            "paragraphs": [
+              "In one discussion, two pupils ask a question. After pair rehearsal in a later lesson, six ask. You can describe that increase and check whether participation came from a wider group.",
+              "You cannot tell from those two observations whether rehearsal caused the change. A more familiar topic could also matter. Repeat the observation with a comparable lesson and note what changes."
+            ]
+          },
+          {
+            "title": "What evidence would help?",
+            "paragraphs": [
+              "A pupil asks four questions. Does that establish that more pupils took part?"
+            ],
+            "reveal": "No. Count distinct pupils as well as the total number of questions. The two counts answer different questions about participation."
+          }
+        ]
+      },
+      "realWorld": "A small inquiry can inform a decision about what to try next with a group. Document your question, the evidence you collected, and what you would change in the next observation.",
+      "task": {
+        "kind": "text",
+        "prompt": "During whole-class English discussions, the same three pupils speak. Propose one question about a change the teacher could try, identify what you would record, and name one alternative explanation you would consider.",
+        "note": "Example: “How does giving pupils a written sentence starter affect how many different pupils volunteer an answer?” Count distinct volunteers before and after the activity and record the topic and time available. A familiar topic or a longer discussion might also increase participation."
+      },
+      "introduction": [
+        {
+          "title": "From a hunch to an inquiry",
+          "paragraphs": [
+            "You might guess that pupils are shy, but several explanations fit the same classroom observation. Turn the observation into a question you can investigate and decide what evidence would help."
+          ]
+        }
+      ],
+      "courseMap": [
+        {
+          "title": "Research questions",
+          "text": "Define the behaviour, group, and situation you want to investigate."
+        },
+        {
+          "title": "Evidence collection",
+          "text": "Choose observation notes, samples of work, or short voluntary interviews."
+        },
+        {
+          "title": "Patterns and limitations",
+          "text": "Compare observations and consider other explanations."
+        },
+        {
+          "title": "Ethics and reporting",
+          "text": "Follow school guidance, protect pupil identities, and report claims the evidence supports."
+        }
+      ]
     }
   ]
 }

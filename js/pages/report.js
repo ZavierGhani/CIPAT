@@ -240,9 +240,88 @@
     rc.append(st);
   }
 
+  const feedback = box('Mini feedback CIPAT');
+  feedback.lang = 'id';
+  feedback.append(el('p', 'hint', 'Opsional. Jawabanmu membantu kami mengevaluasi pengalaman mencoba CIPAT.'));
+  const feedbackForm = el('form');
+  const status = el('p', 'msg');
+  status.setAttribute('role', 'status');
+
+  function feedbackChoices(name, question, options, scaleHint) {
+    const field = el('fieldset', 'status');
+    field.append(el('legend', '', question));
+    if (scaleHint) field.append(el('p', 'hint', scaleHint));
+    options.forEach((option) => {
+      const label = el('label', 'opt');
+      const input = el('input');
+      input.type = 'radio';
+      input.name = name;
+      input.value = option;
+      input.required = true;
+      label.append(input, el('span', '', option));
+      field.append(label);
+    });
+    feedbackForm.append(field);
+  }
+
+  const scale = ['1', '2', '3', '4'];
+  feedbackChoices('understanding',
+    'Setelah mencoba CIPAT, apakah kamu lebih memahami jurusan yang kamu eksplorasi?',
+    ['Ya', 'Sedikit', 'Tidak']);
+  feedbackChoices('clarity',
+    'Seberapa jelas informasi dan simulasi yang disajikan CIPAT dalam memberikan gambaran tentang jurusan tersebut?',
+    scale, '1 = sangat tidak jelas · 4 = sangat jelas');
+  feedbackChoices('interest',
+    'Apakah pengalaman simulasi CIPAT membantu kamu mengenali bidang studi yang mungkin sesuai dengan minatmu?',
+    scale, '1 = sangat tidak membantu · 4 = sangat membantu');
+
+  const submitFeedback = el('button', 'btn', 'Kirim feedback');
+  submitFeedback.type = 'submit';
+  feedbackForm.append(submitFeedback);
+  feedback.append(feedbackForm, status);
+
+  feedbackForm.onsubmit = async (event) => {
+    event.preventDefault();
+    if (submitFeedback.disabled) return;
+    const answers = new FormData(feedbackForm);
+    submitFeedback.disabled = true;
+    status.textContent = 'Menyimpan feedback…';
+    try {
+      const { error } = await db.from('site_feedback').upsert({
+        sim_id: sim.id,
+        understanding: answers.get('understanding'),
+        clarity: Number(answers.get('clarity')),
+        interest: Number(answers.get('interest'))
+      }, { onConflict: 'sim_id' });
+      if (error) throw error;
+      status.textContent = 'Terima kasih! Feedback kamu sudah tersimpan.';
+    } catch (error) {
+      status.textContent = 'Feedback belum tersimpan. Jawabanmu masih ada, silakan coba lagi.';
+    } finally {
+      submitFeedback.disabled = false;
+    }
+  };
+
   const end = el('div', 'row2');
   const a1 = el('a', 'btn alt', 'Try another major'); a1.href = 'majors.html';
-  const a2 = el('a', 'btn', 'Save this report and finish'); a2.href = 'dashboard.html';
+  const a2 = el('a', 'btn', 'Go to dashboard'); a2.href = 'dashboard.html';
   end.append(a1, a2);
   root.append(el('p', 'hint', 'Your report is saved automatically in your account.'), end);
+
+  submitFeedback.disabled = true;
+  try {
+    const { data: previous } = await db.from('site_feedback')
+      .select('understanding,clarity,interest').eq('sim_id', sim.id).maybeSingle();
+    if (previous) {
+      Object.entries(previous).forEach(([name, value]) => {
+        const field = feedbackForm.elements.namedItem(name);
+        if (field && !field.value) field.value = String(value);
+      });
+      if (!status.textContent) status.textContent = 'Feedback ini sudah tersimpan. Kamu masih bisa mengubahnya.';
+    }
+  } catch (error) {
+    // The report remains usable if the survey cannot be loaded.
+  } finally {
+    submitFeedback.disabled = false;
+  }
 })();
