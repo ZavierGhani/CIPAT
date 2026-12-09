@@ -10,7 +10,7 @@ async function askAI(task, payload) {
   if (!aiAvailable()) throw new Error('AI is off');
   const res = await fetch('/api/ai', {
     method: 'POST',
-    signal: AbortSignal.timeout(10000),
+    signal: AbortSignal.timeout(19000),
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ task, payload })
   });

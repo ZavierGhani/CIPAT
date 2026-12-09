@@ -1,6 +1,11 @@
 // Cloudflare Pages Function: POST /api/ai
 // Holds the Gemini key (secret GEMINI_API_KEY). The browser never sees it.
-const MODEL_DEFAULT = 'gemini-3.8-flash'; // override with the GEMINI_MODEL variable if this name stops working
+const MODEL_DEFAULT = 'gemini-3.8-flash';
+const MODEL_BACKUP = 'gemini-3.5-flash';
+const RETRY_REASONS = new Set([
+  'upstream_quota', 'upstream_http_404', 'upstream_http_500',
+  'upstream_http_502', 'upstream_http_503', 'upstream_http_504', 'upstream_timeout'
+]);
 
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } });
@@ -45,17 +50,22 @@ Choose the 1 to 3 candidates that fit better. Reply ONLY with a JSON array: {"id
   }
 };
 
-async function gemini(env, prompt, wantJson) {
-  const model = env.GEMINI_MODEL || MODEL_DEFAULT;
-  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
-    method: 'POST',
-    signal: AbortSignal.timeout(8000),
-    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: wantJson ? { responseMimeType: 'application/json', temperature: 0.4 } : { temperature: 0.6 }
-    })
-  });
+async function gemini(env, model, prompt, wantJson) {
+  let res;
+  try {
+    res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
+      method: 'POST',
+      signal: AbortSignal.timeout(8000),
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: wantJson ? { responseMimeType: 'application/json', temperature: 0.4 } : { temperature: 0.6 }
+      })
+    });
+  } catch (error) {
+    if (error.name === 'TimeoutError' || error.name === 'AbortError') return { reason: 'upstream_timeout' };
+    throw error;
+  }
   if (!res.ok) {
     return { reason: res.status === 429 ? 'upstream_quota' : 'upstream_http_' + res.status };
   }
@@ -74,7 +84,13 @@ export async function onRequestPost({ request, env }) {
   if (!make) return json({ error: 'unknown task' }, 400);
   try {
     const spec = make(body.payload || {});
-    const { text, reason } = await gemini(env, spec.prompt, spec.json);
+    const primary = env.GEMINI_MODEL || MODEL_DEFAULT;
+    const backup = env.GEMINI_FALLBACK_MODEL || MODEL_BACKUP;
+    let response = await gemini(env, primary, spec.prompt, spec.json);
+    if (backup !== primary && RETRY_REASONS.has(response.reason)) {
+      response = await gemini(env, backup, spec.prompt, spec.json);
+    }
+    const { text, reason } = response;
     if (!text) return fallback(reason || 'empty_response');
     if (spec.json) {
       let arr;
