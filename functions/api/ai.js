@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: POST /api/ai
 // Holds the Gemini key (secret GEMINI_API_KEY). The browser never sees it.
-const MODEL_DEFAULT = 'gemini-3.8-flash';
-const MODEL_BACKUP = 'gemini-3.5-flash';
+const MODEL_DEFAULT = 'gemini-3.5-flash';
+const MODEL_BACKUP = 'gemini-3.8-flash';
 const RETRY_REASONS = new Set([
   'upstream_quota', 'upstream_http_404', 'upstream_http_500',
   'upstream_http_502', 'upstream_http_503', 'upstream_http_504', 'upstream_timeout'
@@ -51,6 +51,9 @@ Choose the 1 to 3 candidates that fit better. Reply ONLY with a JSON array: {"id
 };
 
 async function gemini(env, model, prompt, wantJson) {
+  const generationConfig = wantJson ? { responseMimeType: 'application/json', temperature: 0.4 } : { temperature: 0.6 };
+  if (model === MODEL_DEFAULT) generationConfig.thinkingConfig = { thinkingLevel: 'MINIMAL' };
+  if (model === MODEL_BACKUP) generationConfig.thinkingConfig = { thinkingLevel: 'LOW' };
   let res;
   try {
     res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent', {
@@ -59,7 +62,7 @@ async function gemini(env, model, prompt, wantJson) {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: wantJson ? { responseMimeType: 'application/json', temperature: 0.4 } : { temperature: 0.6 }
+        generationConfig
       })
     });
   } catch (error) {
@@ -86,9 +89,11 @@ export async function onRequestPost({ request, env }) {
     const spec = make(body.payload || {});
     const primary = env.GEMINI_MODEL || MODEL_DEFAULT;
     const backup = env.GEMINI_FALLBACK_MODEL || MODEL_BACKUP;
-    let response = await gemini(env, primary, spec.prompt, spec.json);
+    let model = primary;
+    let response = await gemini(env, model, spec.prompt, spec.json);
     if (backup !== primary && RETRY_REASONS.has(response.reason)) {
-      response = await gemini(env, backup, spec.prompt, spec.json);
+      model = backup;
+      response = await gemini(env, model, spec.prompt, spec.json);
     }
     const { text, reason } = response;
     if (!text) return fallback(reason || 'empty_response');
@@ -98,9 +103,9 @@ export async function onRequestPost({ request, env }) {
       const ok = new Set(spec.ids);
       arr = (Array.isArray(arr) ? arr : []).filter((x) => x && ok.has(x.id)).slice(0, 3)
         .map((x) => ({ id: x.id, reason: clip(x.reason, 200) }));
-      return arr.length ? json({ result: arr }) : fallback('no_matches');
+      return arr.length ? json({ result: arr, model }) : fallback('no_matches');
     }
-    return json({ result: clip(text, 700) });
+    return json({ result: clip(text, 700), model });
   } catch (error) {
     return fallback(error.name === 'TimeoutError' || error.name === 'AbortError' ? 'upstream_timeout' : 'request_failed');
   }
