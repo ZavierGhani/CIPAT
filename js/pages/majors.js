@@ -68,14 +68,37 @@
   });
 
   // ---- example chips + counter ----
-  const EXAMPLES = ['I like solving puzzles', 'I enjoy debating', 'I love teaching', 'I want to build apps', 'I like helping people', 'I am curious how things work'];
+  const EXAMPLES = [
+    { text: 'I like solving puzzles', matches: [['it', 'Try using logic to break a programming problem into steps.']] },
+    { text: 'I enjoy debating', matches: [['law', 'Try building an argument from the facts in a mock case.']] },
+    { text: 'I love teaching', matches: [['english-ed', 'Try planning a short English lesson and checking what a pupil understood.']] },
+    { text: 'I want to build apps', matches: [['it', 'Explore how students plan, code, and test a software project.']] },
+    { text: 'I like helping people', matches: [
+      ['english-ed', 'Explore helping a learner understand a new idea.'],
+      ['law', 'Try listening to a client and working out what guidance they need.']
+    ] },
+    { text: 'I am curious how things work', matches: [['it', 'Start by exploring how a request travels from a computer to a server.']] }
+  ];
+  const normalizeInterest = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const suggestedExamples = (text) => {
+    const input = ' ' + normalizeInterest(text) + ' ';
+    const matches = new Map();
+    EXAMPLES.forEach((example) => {
+      if (input.includes(' ' + normalizeInterest(example.text) + ' ')) {
+        example.matches.forEach(([id, reason]) => {
+          if (byId[id] && !matches.has(id)) matches.set(id, reason);
+        });
+      }
+    });
+    return Array.from(matches, ([id, reason]) => ({ id, reason }));
+  };
   const updateCount = () => { $('count').textContent = $('interest').value.length + ' / 500'; };
-  EXAMPLES.forEach((t) => {
-    const b = el('button', 'ex-chip', t);
+  EXAMPLES.forEach(({ text }) => {
+    const b = el('button', 'ex-chip', text);
     b.type = 'button';
     b.onclick = () => {
       const v = $('interest').value.trim().replace(/[.\s]+$/, '');
-      $('interest').value = (v ? v + '. ' + t : t).slice(0, 500);
+      $('interest').value = (v ? v + '. ' + text : text).slice(0, 500);
       updateCount();
       $('interest').focus();
     };
@@ -105,7 +128,13 @@
       .filter((s) => s.hit.length)
       .sort((a, b) => b.hit.length - a.hit.length)
       .slice(0, 3);
-    return scored.map((s) => ({ id: s.id, reason: 'You mentioned ' + s.hit.slice(0, 3).join(', ') + '.' }));
+    const suggestions = new Map(suggestedExamples(text).map((match) => [match.id, match]));
+    scored.forEach((s) => {
+      if (!suggestions.has(s.id)) {
+        suggestions.set(s.id, { id: s.id, reason: 'Your interests include ' + s.hit.slice(0, 3).join(', ') + '.' });
+      }
+    });
+    return Array.from(suggestions.values()).slice(0, 3);
   }
 
   async function suggest() {
@@ -116,15 +145,23 @@
     btn.disabled = true; btn.textContent = 'Thinking...';
     $('found').hidden = true;
     $('thinking').hidden = false;
-    let results = null;
-    try { results = await askAI('recommend', { text, majors: catalog.playable }); } catch (e) { results = null; }
-    if (!Array.isArray(results) || !results.length) results = matchByKeywords(text);
+    const isExample = EXAMPLES.some((example) => normalizeInterest(example.text) === normalizeInterest(text));
+    let results;
+    if (!isExample) {
+      try {
+        const suggested = await askAI('recommend', { text, majors: catalog.playable });
+        if (Array.isArray(suggested)) {
+          results = suggested.filter((item) => item && byId[item.id] && item.reason?.trim());
+        }
+      } catch (error) { /* Continue with the local suggestions. */ }
+    }
+    if (!results?.length) results = matchByKeywords(text);
     $('thinking').hidden = true;
     btn.disabled = false; btn.textContent = 'Suggest majors';
     const box = $('results');
     box.replaceChildren();
     results.forEach((r) => { if (byId[r.id]) box.append(card(byId[r.id], r.reason)); });
-    if (!box.children.length) return say('No match yet. Try describing an activity you enjoy, like building apps, debating, or teaching.', 'err');
+    if (!box.children.length) return say('Try one of the examples above, or tell us which activity you enjoy and what you like about it.');
     box.classList.remove('reveal'); void box.offsetWidth; box.classList.add('reveal');
     $('found').hidden = false;
     $('found').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
