@@ -154,6 +154,12 @@
     };
   }
 
+  function saveReport(report) {
+    return db.from('reports').upsert({
+      sim_id: sim.id, fit: report.fit.label, content: report
+    }, { onConflict: 'sim_id' });
+  }
+
   /* ---------- load or create ---------- */
   const { data: saved } = await db.from('reports').select('content').eq('sim_id', sim.id).maybeSingle();
   let report = saved && saved.content;
@@ -166,7 +172,7 @@
     ]);
     if (!f.data) return location.replace('summary.html');
     report = build(h.data || [], c.data || [], f.data);
-    const { error } = await db.from('reports').upsert({ sim_id: sim.id, fit: report.fit.label, content: report }, { onConflict: 'sim_id' });
+    const { error } = await saveReport(report);
     say(error ? 'Your report is shown below but could not be saved. ' + friendly(error) : '', error ? 'err' : '');
   }
 
@@ -188,6 +194,70 @@
   const fit = box('Fit summary');
   const cls = { 'Very good fit': 'vg', 'Good fit': 'g', 'Not quite a fit': 'n' }[report.fit.label];
   fit.append(el('p', 'pill ' + cls, report.fit.label), el('p', 'para', report.fit.text));
+
+  const aiSections = [
+    ['fit', 'What clicked for you'],
+    ['uncertainty', 'What to explore further'],
+    ['nextStep', 'One thing to try next']
+  ];
+  const insight = box('Personal fit insights');
+  function showInsights(summary) {
+    aiSections.forEach(([key, heading]) => {
+      insight.append(el('h3', '', heading), el('p', 'para', summary[key]));
+    });
+  }
+
+  if (report.ai_summary) {
+    showInsights(report.ai_summary);
+  } else if (aiAvailable()) {
+    const consent = el('p', 'hint',
+      'If you continue, CIPAT sends activity names, ratings, and short excerpts from your reflections to Google Gemini. The generated insights are saved with your report.');
+    const generate = el('button', 'btn', 'Generate with Gemini');
+    generate.type = 'button';
+    const status = el('p', 'msg');
+    status.setAttribute('role', 'status');
+    insight.append(consent, generate, status);
+    generate.onclick = async () => {
+      if (generate.disabled) return;
+      generate.disabled = true;
+      status.textContent = 'Writing your personal insights…';
+      let summary;
+      try {
+        summary = await askAI('report', {
+          major: report.major_name,
+          label: report.fit.label,
+          overall: report.stats.overall,
+          picture: report.stats.picture,
+          enjoyed: String(report.enjoyed.own || '').slice(0, 280),
+          bothered: String(report.bothered.own || '').slice(0, 280),
+          moments: [...report.enjoyed.items, ...report.bothered.items].slice(0, 6).map((m) => ({
+            label: m.label, stars: m.stars, quote: String(m.quote || '').slice(0, 280)
+          }))
+        });
+        if (!aiSections.every(([key]) => typeof summary?.[key] === 'string' && summary[key].trim())) {
+          throw new Error('Incomplete insights');
+        }
+      } catch (error) {
+        status.textContent = 'Gemini is unavailable right now. Your report is ready, and you can try again.';
+        generate.disabled = false;
+        return;
+      }
+
+      const personalized = { ...report, ai_summary: summary };
+      consent.remove();
+      generate.remove();
+      showInsights(summary);
+      try {
+        const { error } = await saveReport(personalized);
+        if (error) throw error;
+        status.textContent = 'Your insights have been saved.';
+      } catch (error) {
+        status.textContent = 'Your insights are shown below but could not be saved.';
+      }
+    };
+  } else {
+    insight.append(el('p', 'hint', 'Gemini insights are available on the deployed site.'));
+  }
 
   const jr = box('Journey pattern');
   const chart = el('div', 'chart');
