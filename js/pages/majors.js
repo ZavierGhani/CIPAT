@@ -93,15 +93,18 @@
   }
 
   function matchByKeywords(text) {
-    const words = new Set(text.toLowerCase().split(/[^a-z0-9]+/));
+    const aliases = new Map([
+      ['progamming', 'programming'],
+      ['programing', 'programming'],
+      ['pemrograman', 'programming']
+    ]);
+    const words = new Set(text.toLowerCase().split(/[^a-z0-9]+/)
+      .map((word) => aliases.get(word) || word));
     const scored = catalog.playable
       .map((m) => ({ id: m.id, hit: m.keywords.filter((k) => words.has(k)) }))
       .filter((s) => s.hit.length)
       .sort((a, b) => b.hit.length - a.hit.length)
       .slice(0, 3);
-    if (!scored.length) {
-      return catalog.playable.map((m) => ({ id: m.id, reason: 'No exact match yet. Add a few more details for sharper suggestions.' }));
-    }
     return scored.map((s) => ({ id: s.id, reason: 'You mentioned ' + s.hit.slice(0, 3).join(', ') + '.' }));
   }
 
@@ -115,13 +118,13 @@
     $('thinking').hidden = false;
     let results = null;
     try { results = await askAI('recommend', { text, majors: catalog.playable }); } catch (e) { results = null; }
-    if (!results) results = matchByKeywords(text);
+    if (!Array.isArray(results) || !results.length) results = matchByKeywords(text);
     $('thinking').hidden = true;
     btn.disabled = false; btn.textContent = 'Suggest majors';
     const box = $('results');
     box.replaceChildren();
     results.forEach((r) => { if (byId[r.id]) box.append(card(byId[r.id], r.reason)); });
-    if (!box.children.length) return say('No match yet. Try adding a few more details about yourself.', 'err');
+    if (!box.children.length) return say('No match yet. Try describing an activity you enjoy, like building apps, debating, or teaching.', 'err');
     box.classList.remove('reveal'); void box.offsetWidth; box.classList.add('reveal');
     $('found').hidden = false;
     $('found').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });

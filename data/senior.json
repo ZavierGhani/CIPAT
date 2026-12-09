@@ -1,6 +1,7 @@
 {
   "english-ed": [
     { "q": "Is it only for becoming a teacher?", "a": "Many graduates teach, but not all. Others work in training, writing, translation, or research. Some of those paths need extra skills or a portfolio.", "k": ["only", "teacher", "teach", "career", "job", "jobs", "graduate", "graduates", "after", "work"] },
+    {"q": "Will I have to teach young children?", "a": "Teaching young children is one possibility. Some activities in this simulation involve young learners, but English Education also covers language analysis, literature, and lesson design. You might prefer working with teenagers or adults, tutoring, or developing learning materials. Check a program’s placement requirements to see which age groups you would actually work with.", "k": ["kid", "kids", "child", "children", "young", "ages", "teenagers", "adults", "anak", "bocil"]},
     { "q": "Is it all grammar?", "a": "Grammar is one part. You also study sounds, word meaning, and literature, and you learn how to teach all of it.", "k": ["grammar", "all", "study", "english"] },
     { "q": "Do I need to be fluent already?", "a": "Good English helps, and you keep improving during the program. You do not need to be perfect on day one.", "k": ["fluent", "fluency", "good", "level", "speak"] },
     { "q": "Do we study literature?", "a": "Yes. You read poems, short stories, and plays, discuss what they mean, and write your own interpretations.", "k": ["literature", "poetry", "poem", "novel", "drama", "books", "reading", "read"] },
